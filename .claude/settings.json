@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit(docs/**)",
+      "Write(docs/**)",
+      "Edit(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Edit(.codex/skills/**)",
+      "Bash(ls *)",
+      "Bash(find docs *)",
+      "Bash(grep *)",
+      "Bash(rg *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Repositorio do agente Product Feature Analyst (ver AGENTS.md). Modo padrao: manutencao, sem rodar intake, discovery ou loop. O fluxo do agente so inicia com /nova-demanda ou com pedido explicito sobre uma demanda existente (TDD, RFC, ADR, HTML, status). Nao rastreie nem analise codigo-fonte.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

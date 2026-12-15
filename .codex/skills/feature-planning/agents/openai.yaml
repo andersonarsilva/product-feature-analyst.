@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejamento de Feature"
+  short_description: "Planeja entrega técnica por etapas"
+  default_prompt: "Use $feature-planning para criar um plano técnico de implementação da feature."

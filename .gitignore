@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+app/.venv/
+.pytest_cache/
+sessoes/*
+!sessoes/.gitkeep
+app/.server-*.pid
+docs/*
+!docs/catalogo.example.json
+!docs/indice.example.md
+!docs/exemplo.html

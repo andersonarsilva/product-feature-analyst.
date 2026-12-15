@@ -1,0 +1,4 @@
+interface:
+  display_name: "ADR de Decisao"
+  short_description: "Registra decisoes arquiteturais, uma por arquivo"
+  default_prompt: "Use $adr-record para registrar as decisoes arquiteturais identificadas no RFC."

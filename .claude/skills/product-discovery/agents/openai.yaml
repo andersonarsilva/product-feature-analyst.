@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Discovery"
+  short_description: "Analisa demandas e lacunas de produto"
+  default_prompt: "Use $product-discovery para analisar uma demanda comercial e levantar lacunas."

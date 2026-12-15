@@ -1,0 +1,4 @@
+interface:
+  display_name: "RFC Tecnico"
+  short_description: "Submete a proposta tecnica a revisao"
+  default_prompt: "Use $rfc-document para transformar um TDD concluido em RFC numerado."

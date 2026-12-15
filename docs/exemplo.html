@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especificação Funcional de Produto - OMNE - 2CX</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 60px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-top: 8px solid #0b4f6c;
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        .header h1 {
+            color: #0b4f6c;
+            font-size: 32px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header h2 {
+            border: none;
+            color: #17a2b8;
+            margin: 0;
+            padding: 0;
+            font-size: 20px;
+        }
+        .header p {
+            margin: 5px 0;
+            color: #777;
+            font-weight: bold;
+        }
+        h2 {
+            color: #0b4f6c;
+            border-left: 5px solid #17a2b8;
+            padding-left: 12px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        h3 {
+            color: #028090;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #0b4f6c;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fbfd;
+        }
+        ul, ol {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .uc-box {
+            background: #fafafa;
+            border: 1px solid #e1e8ed;
+            border-left: 4px solid #0b4f6c;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        .uc-title {
+            font-weight: bold;
+            color: #0b4f6c;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .uc-section {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #444;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #e9ecef;
+        }
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+            padding: 0;
+            color: #333;
+            font-size: 22px;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+            columns: 2;
+        }
+        .toc li {
+            margin-bottom: 8px;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #0b4f6c;
+            font-weight: 500;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+            color: #17a2b8;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>2CX</h1>
+        <h2>Callflex + VoxAge</h2>
+        <p>ESPECIFICAÇÃO FUNCIONAL DE PRODUTO</p>
+        <p>Solução: OMNE</p>
+        <p>Classificação: Interna</p>
+    </div>
+
+    <div class="toc">
+        <h2>Sumário</h2>
+        <ul>
+            <li><a href="#sec-1">1. Histórico das Versões</a></li>
+            <li><a href="#sec-2">2. Objetivo do Projeto</a></li>
+            <li><a href="#sec-3">3. Premissas e Restrições do Projeto</a></li>
+            <li><a href="#sec-4">4. Partes Envolvidas</a></li>
+            <li><a href="#sec-5">5. Características (Features) da Solução</a></li>
+            <li><a href="#sec-6">6. Componentes de Tela</a></li>
+            <li><a href="#sec-7">7. Caso de Uso</a></li>
+            <li><a href="#sec-8">8. Critérios de Aceite</a></li>
+            <li><a href="#sec-9">9. Regras de Negócio</a></li>
+            <li><a href="#sec-10">10. Domínios</a></li>
+            <li><a href="#sec-11">11. Macro Roteiro (Testes)</a></li>
+            <li><a href="#sec-12">12. Glossário do Sistema</a></li>
+            <li><a href="#sec-13">13. Qualificação Técnica</a></li>
+            <li><a href="#sec-14">14. Modelagem de Ameaças</a></li>
+        </ul>
+    </div>
+
+    <h2 id="sec-1">1. Histórico das Versões</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Versão</th>
+                <th>Data</th>
+                <th>Detalhamento da Revisão</th>
+                <th>Autor</th>
+                <th>Revisão</th>
+                <th>Aprovação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1.0</td>
+                <td>06/05/2026</td>
+                <td>Versão inicial do projeto</td>
+                <td>Mariana Fernandes</td>
+                <td>Anderson Silva</td>
+                <td>Anderson Silva</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec-2">2. Objetivo do Projeto</h2>
+    <p>Registrar e exibir no relatório de Templates WhatsApp Business a primeira interação do cliente via botão após envio de template em ações massivas. Garantindo:</p>
+    <ul>
+        <li>Rastreabilidade da resposta do cliente</li>
+        <li>Associação entre resposta e template enviado</li>
+        <li>Visibilidade no relatório de templates</li>
+        <li>Compatibilidade total com o fluxo atual de mensagens</li>
+    </ul>
+
+    <h2 id="sec-3">3. Premissas e Restrições do Projeto</h2>
+    <h3>Premissas:</h3>
+    <ul>
+        <li>A tabela QUEUE_WHASTAPP_HSM será alterada com nova coluna response</li>
+        <li>O campo inicia como NULL</li>
+        <li>Apenas mensagens do tipo button serão consideradas</li>
+        <li>O gs_id será utilizado como chave de correlação</li>
+        <li>Apenas a primeira resposta será registrada</li>
+        <li>A janela de atualização é de até 6 horas</li>
+        <li>O fluxo atual de processamento será mantido após atualização</li>
+        <li>Nenhum dado sensível será persistido (LGPD).</li>
+    </ul>
+
+    <h3>Restrições:</h3>
+    <ul>
+        <li>Não pode haver reprocessamento de mensagens antigas</li>
+        <li>Não pode haver sobrescrita de resposta já registrada</li>
+        <li>Não pode impactar performance do processamento inbound</li>
+        <li>Não pode alterar o comportamento atual dos relatórios existentes</li>
+        <li>Não pode quebrar exportação CSV existente.</li>
+    </ul>
+
+    <h2 id="sec-4">4. Partes Envolvidas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Responsabilidade</th>
+                <th>Empresa</th>
+                <th>E-mail</th>
+                <th>Contato</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mariana Fernandes</td>
+                <td>Especificação de Produto</td>
+                <td>2CX</td>
+                <td>mariana.fernandes@2CX.com.br</td>
+                <td>(11) 3320-7900</td>
+            </tr>
+            <tr>
+                <td>Anderson Silva</td>
+                <td>Owner OMNE</td>
+                <td>2CX</td>
+                <td>anderson.silva@2cx.com.br</td>
+                <td>(11) 3320-7900</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec-5">5. Características (Features) da Solução</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>DESCRIÇÃO</th>
+                <th>TIPO</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>R001</td>
+                <td>Adicionar coluna <code>ALTER TABLE QUEUE_WHASTAPP_HSM ADD COLUMN response VARCHAR(255) NULL;</code> response na tabela QUEUE_WHASTAPP_HSM</td>
+                <td>Técnica</td>
+            </tr>
+            <tr>
+                <td>R002</td>
+                <td>Processar mensagens inbound para capturar resposta de botão</td>
+                <td>Funcional</td>
+            </tr>
+            <tr>
+                <td>R003</td>
+                <td>Garantir atualização condicional (primeira resposta apenas)</td>
+                <td>Técnica</td>
+            </tr>
+            <tr>
+                <td>R004</td>
+                <td>Atualizar relatório de Templates WhatsApp com nova coluna</td>
+                <td>Funcional</td>
+            </tr>
+            <tr>
+                <td>R005</td>
+                <td>Ajustar exportação CSV incluindo button_response</td>
+                <td>Técnica</td>
+            </tr>
+            <tr>
+                <td>R006</td>
+                <td>Adaptar webhook inbound para transporte do gs_id</td>
+                <td>Técnica</td>
+            </tr>
+            <tr>
+                <td>R007</td>
+                <td>Informações adicionais para o desenvolvedor estão em 10 domínios desta especificação.</td>
+                <td>Informação</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec-6">6. Componentes de Tela</h2>
+    <p>Não se aplica.</p>
+
+    <h2 id="sec-7">7. Caso de Uso</h2>
+    
+    <div class="uc-box">
+        <div class="uc-title">UC001 - Processar Mensagem Entrante com Resposta de Botão (WhatsApp)</div>
+        <p>O sistema deve processar mensagens entrantes do WhatsApp e registrar a resposta do cliente quando houver interação via botão.</p>
+        
+        <div class="uc-section">Pré-condições</div>
+        <ul>
+            <li>Webhook de mensagens entrantes ativo</li>
+            <li>Mensagem recebida via broker</li>
+            <li>Estrutura da tabela QUEUE_WHASTAPP_HSM disponível</li>
+            <li>Mensagem contém gs_id</li>
+        </ul>
+
+        <div class="uc-section">Fluxo Principal</div>
+        <ol>
+            <li>O sistema recebe evento de mensagem entrante do broker</li>
+            <li>O sistema valida o tipo da mensagem</li>
+            <li>O sistema identifica que type = button</li>
+            <li>O sistema captura o gs_id da mensagem</li>
+            <li>O sistema localiza o template na tabela QUEUE_WHASTAPP_HSM</li>
+            <li>O sistema verifica se response IS NULL</li>
+            <li>O sistema atualiza o campo response com o texto do botão acionado</li>
+            <li>O sistema prossegue com o fluxo padrão de processamento da mensagem</li>
+        </ol>
+
+        <div class="uc-section">Fluxos Alternativos</div>
+        <ul>
+            <li><strong>FA001 - Tipo de mensagem diferente de button:</strong> O sistema não realiza atualização e segue fluxo normal</li>
+            <li><strong>FA002 - Template não encontrado (gs_id inválido):</strong> O sistema registra log e segue fluxo sem atualização</li>
+            <li><strong>FA003 - Campo response já preenchido:</strong> O sistema ignora atualização (idempotência)</li>
+            <li><strong>FA004 - Erro na atualização:</strong> O sistema registra log de erro e segue fluxo sem impacto</li>
+        </ul>
+
+        <div class="uc-section">Pós-condições</div>
+        <ul>
+            <li>Campo response atualizado corretamente (quando aplicável)</li>
+            <li>Fluxo de processamento original preservado</li>
+        </ul>
+    </div>
+
+    <div class="uc-box">
+        <div class="uc-title">UC002 - Exibir Resposta de Botão no Relatório de Templates</div>
+        <p>O sistema deve exibir a resposta do botão acionado pelo cliente no relatório de Templates WhatsApp.</p>
+        
+        <div class="uc-section">Pré-condições</div>
+        <ul>
+            <li>Dados persistidos na tabela QUEUE_WHASTAPP_HSM</li>
+            <li>Relatório disponível no sistema</li>
+        </ul>
+
+        <div class="uc-section">Fluxo Principal</div>
+        <ol>
+            <li>O usuário acessa o relatório de Templates WhatsApp</li>
+            <li>O sistema consulta os dados da base</li>
+            <li>O sistema adiciona a coluna de resposta</li>
+            <li>O sistema exibe: vazio quando response = NULL, texto do botão quando preenchido</li>
+        </ol>
+
+        <div class="uc-section">Fluxos Alternativos</div>
+        <ul>
+            <li><strong>FA001 - Campo response não existe:</strong> Sistema mantém relatório sem a coluna</li>
+            <li><strong>FA002 - Erro na consulta:</strong> Sistema exibe mensagem de falha</li>
+        </ul>
+
+        <div class="uc-section">Pós-condições</div>
+        <ul>
+            <li>Relatório apresenta a resposta do botão corretamente</li>
+        </ul>
+    </div>
+
+    <div class="uc-box">
+        <div class="uc-title">UC003 - Exportar Resposta de Botão no CSV</div>
+        <p>O sistema deve incluir a resposta do botão na exportação do relatório de Templates WhatsApp.</p>
+        
+        <div class="uc-section">Pré-condições</div>
+        <ul>
+            <li>Relatório carregado</li>
+            <li>Dados disponíveis na base</li>
+        </ul>
+
+        <div class="uc-section">Fluxo Principal</div>
+        <ol>
+            <li>O usuário aciona exportação do relatório</li>
+            <li>O sistema gera arquivo CSV</li>
+            <li>O sistema inclui a coluna button_response</li>
+            <li>O sistema preenche: vazio quando não houver resposta, texto do botão quando existir</li>
+        </ol>
+
+        <div class="uc-section">Fluxos Alternativos</div>
+        <ul>
+            <li><strong>FA001 - Erro na geração do CSV:</strong> Sistema retorna erro ao usuário</li>
+        </ul>
+
+        <div class="uc-section">Pós-condições</div>
+        <ul>
+            <li>CSV gerado com nova coluna corretamente preenchida</li>
+        </ul>
+    </div>
+
+    <div class="uc-box">
+        <div class="uc-title">UC004 - Adaptar Webhook Inbound para Transporte do gs_id</div>
+        <p>O sistema deve garantir que o webhook inbound receba e transporte corretamente o gs_id para viabilizar a correlação com o template.</p>
+        
+        <div class="uc-section">Pré-condições</div>
+        <ul>
+            <li>Lambdas de processamento ativas</li>
+            <li>Integração com broker operacional</li>
+        </ul>
+
+        <div class="uc-section">Fluxo Principal</div>
+        <ol>
+            <li>O webhook inbound recebe mensagem do WhatsApp</li>
+            <li>O sistema identifica e extrai o gs_id</li>
+            <li>O sistema transporta o gs_id ao longo do fluxo de processamento</li>
+            <li>O sistema disponibiliza o gs_id para uso no processamento (UC001)</li>
+        </ol>
+
+        <div class="uc-section">Fluxos Alternativos</div>
+        <ul>
+            <li><strong>FA001 - Mensagem sem gs_id:</strong> Sistema registra log e não realiza correlação</li>
+            <li><strong>FA002 - Erro no parsing da mensagem:</strong> Sistema registra erro e descarta processamento parcial</li>
+        </ul>
+
+        <div class="uc-section">Pós-condições</div>
+        <ul>
+            <li>gs_id disponível para correlação com template</li>
+        </ul>
+    </div>
+
+    <h2 id="sec-8">8. Critérios de Aceite</h2>
+    
+    <h3>1. Processamento da Mensagem Entrante (UC001)</h3>
+    <ul>
+        <li>Deve processar mensagens recebidas via broker</li>
+        <li>Deve validar o tipo da mensagem</li>
+        <li>Deve atualizar o campo response quando: message_type = button, gs_id for válido, existir registro correspondente na tabela QUEUE_WHASTAPP_HSM, response estiver NULL</li>
+        <li>Deve gravar: response com o texto do botão acionado</li>
+        <li>Deve garantir: apenas a primeira resposta registrada (idempotência), não sobrescrever valores existentes</li>
+        <li>Deve permitir: continuidade do fluxo normal após atualização</li>
+        <li>Não deve: atualizar quando message_type ≠ button, atualizar quando response já estiver preenchido</li>
+        <li>Em caso de erro: registrar log técnico, não interromper o fluxo de processamento</li>
+    </ul>
+
+    <h3>2. Validação do gs_id (UC001 / UC004)</h3>
+    <ul>
+        <li>Deve utilizar gs_id como chave de correlação</li>
+        <li>Deve localizar corretamente o template na tabela</li>
+        <li>Caso gs_id não seja encontrado: não atualizar response, registrar log para auditoria</li>
+        <li>Deve garantir: integridade na associação entre mensagem e template</li>
+    </ul>
+
+    <h3>3. Adaptação do Webhook Inbound (UC004)</h3>
+    <ul>
+        <li>Deve recepcionar o campo gs_id na mensagem inbound</li>
+        <li>Deve transportar o gs_id ao longo do fluxo</li>
+        <li>Deve garantir: disponibilidade do gs_id no processamento</li>
+        <li>Em caso de ausência de gs_id: não realizar correlação, registrar log técnico</li>
+        <li>Não deve: quebrar o contrato atual do webhook</li>
+    </ul>
+
+    <h3>4. Atualização Condicional (Idempotência)</h3>
+    <ul>
+        <li>Deve atualizar o campo apenas quando: response IS NULL</li>
+        <li>Deve ignorar atualização quando: response IS NOT NULL</li>
+        <li>Deve garantir: apenas a primeira interação registrada, consistência em cenários de múltiplos eventos</li>
+    </ul>
+
+    <h3>5. Relatório de Templates WhatsApp (UC002)</h3>
+    <ul>
+        <li>Deve adicionar nova coluna no relatório</li>
+        <li>Deve exibir: vazio quando response = NULL, texto do botão quando preenchido</li>
+        <li>Deve garantir: consistência entre dado exibido e persistido</li>
+        <li>Não deve: impactar colunas existentes, alterar comportamento atual do relatório</li>
+        <li>Em caso de erro: exibir mensagem de falha ao usuário</li>
+    </ul>
+
+    <h3>6. Exportação CSV (UC003)</h3>
+    <ul>
+        <li>Deve incluir a coluna: button_response</li>
+        <li>Deve exportar: vazio quando não houver resposta, texto do botão quando houver resposta</li>
+        <li>Deve garantir: compatibilidade com estrutura atual do CSV, integridade dos dados exportados</li>
+        <li>Não deve: quebrar integrações existentes</li>
+    </ul>
+
+    <h3>7. Performance</h3>
+    <ul>
+        <li>Deve atualizar o campo response em até 2 segundos após recebimento da mensagem</li>
+        <li>Não deve causar: degradação no processamento inbound, aumento perceptível de latência</li>
+    </ul>
+
+    <h3>8. Regras de Negócio</h3>
+    <ul>
+        <li>Deve considerar apenas: message_type = button</li>
+        <li>Deve respeitar: janela de atualização de até 6 horas após envio do template</li>
+        <li>Após a janela: não atualizar response</li>
+    </ul>
+
+    <h3>9. LGPD</h3>
+    <ul>
+        <li>Deve armazenar apenas: texto do botão acionado</li>
+        <li>Não deve armazenar: dados sensíveis adicionais</li>
+    </ul>
+
+    <h2 id="sec-9">9. Regras de Negócio</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Regra</th>
+                <th>Descrição</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>RN001 - Tipo de Mensagem Elegível</td>
+                <td>Apenas mensagens com message_type = button são elegíveis para atualização do campo response.</td>
+            </tr>
+            <tr>
+                <td>RN002 - Captura do gs_id</td>
+                <td>O sistema deve capturar o gs_id da mensagem entrante para correlação com o template enviado.</td>
+            </tr>
+            <tr>
+                <td>RN003 - Correlação com Template</td>
+                <td>O gs_id deve ser utilizado para localizar o registro correspondente na tabela QUEUE_WHASTAPP_HSM.</td>
+            </tr>
+            <tr>
+                <td>RN004 - Atualização Condicional</td>
+                <td>O campo response só pode ser atualizado quando estiver NULL.</td>
+            </tr>
+            <tr>
+                <td>RN005 - Primeira Resposta</td>
+                <td>Apenas a primeira interação do cliente via botão deve ser registrada. Respostas subsequentes devem ser ignoradas.</td>
+            </tr>
+            <tr>
+                <td>RN006 - Conteúdo da Resposta</td>
+                <td>O campo response deve armazenar exclusivamente o texto do botão acionado (button.text).</td>
+            </tr>
+            <tr>
+                <td>RN007 - Janela de Atualização</td>
+                <td>A atualização do campo response só pode ocorrer dentro de até 6 horas após o envio do template.</td>
+            </tr>
+            <tr>
+                <td>RN008 - Fora da Janela</td>
+                <td>Respostas recebidas após 6 horas não devem atualizar o campo response.</td>
+            </tr>
+            <tr>
+                <td>RN009 - Mensagens Não Elegíveis</td>
+                <td>Mensagens que não sejam do tipo botão (ex: texto livre) não devem atualizar o campo response.</td>
+            </tr>
+            <tr>
+                <td>RN010 - Template Não Encontrado</td>
+                <td>Caso o gs_id não localize um template, o sistema não deve atualizar o campo e deve registrar log técnico.</td>
+            </tr>
+            <tr>
+                <td>RN011 - Idempotência</td>
+                <td>O sistema deve garantir que múltiplos eventos não causem múltiplas atualizações (controle via response IS NULL).</td>
+            </tr>
+            <tr>
+                <td>RN012 - Continuidade de Fluxo</td>
+                <td>Após tentativa de atualização, o sistema deve seguir com o fluxo normal de processamento da mensagem.</td>
+            </tr>
+            <tr>
+                <td>RN013 - Exibição no Relatório</td>
+                <td>O relatório deve exibir vazio quando response for NULL e o texto do botão quando preenchido.</td>
+            </tr>
+            <tr>
+                <td>RN014 - Exportação CSV</td>
+                <td>A exportação deve incluir a coluna button_response, respeitando os mesmos critérios de exibição do relatório.</td>
+            </tr>
+            <tr>
+                <td>RN015 - LGPD</td>
+                <td>Apenas o texto do botão pode ser armazenado; nenhum dado sensível adicional deve ser persistido.</td>
+            </tr>
+            <tr>
+                <td>RN016 - Integridade de Dados</td>
+                <td>A atualização do campo response deve ocorrer apenas quando houver correspondência válida de gs_id e dentro das regras definidas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec-10">10. Domínios</h2>
+    <p><strong>DOCUMENTO OWNER:</strong> POF [OMNE] - INCLUSÃO DA PRIMEIRA INTER</p>
+
+    <h2 id="sec-11">11. Macro Roteiro (Testes)</h2>
+    <p>SUGESTÃO DE MACRO ROTEIRO PARA TIME DE TESTES:</p>
+    
+    <h3>Testes de Processamento de Mensagem (Webhook / Inbound)</h3>
+    <p>Verificar:</p>
+    <ul>
+        <li>atualização do campo response quando message_type = button</li>
+        <li>captura e utilização correta do gs_id</li>
+        <li>associação correta com o template na tabela QUEUE_WHASTAPP_HSM</li>
+        <li>não atualização para mensagens que não sejam botão</li>
+        <li>não sobrescrita quando response já estiver preenchido</li>
+        <li>continuidade do fluxo normal após processamento</li>
+    </ul>
+
+    <h3>Testes de Idempotência</h3>
+    <p>Verificar:</p>
+    <ul>
+        <li>registro apenas da primeira resposta do cliente</li>
+        <li>não duplicidade de atualização em reprocessamento de mensagens</li>
+        <li>consistência do campo response em cenários de retry</li>
+    </ul>
+
+    <h3>Testes de Regra de Janela (6h)</h3>
+    <p>Verificar:</p>
+    <ul>
+        <li>atualização do response apenas dentro da janela de 6 horas</li>
+        <li>não atualização para respostas fora da janela</li>
+        <li>comportamento consistente conforme regra de tempo</li>
+    </ul>
+
+    <h3>Testes de Relatório</h3>
+    <p>Verificar:</p>
+    <ul>
+        <li>coluna nova na interface (response)</li>
+        <li>exibição vazia quando response = NULL</li>
+        <li>exibição correta do texto do botão quando preenchido</li>
+        <li>dados consistentes com a base (QUEUE_WHASTAPP_HSM)</li>
+    </ul>
+
+    <h3>Testes de Exportação</h3>
+    <p>Verificar:</p>
+    <ul>
+        <li>presença da coluna button_response no CSV</li>
+        <li>valores corretos conforme base de dados</li>
+        <li>campo vazio quando não houver resposta</li>
+        <li>compatibilidade com estrutura atual de exportação</li>
+    </ul>
+
+    <h3>Testes de Performance</h3>
+    <p>Verificar:</p>
+    <ul>
+        <li>atualização do campo response em até 2 segundos</li>
+        <li>ausência de impacto no processamento inbound</li>
+        <li>estabilidade sob alto volume de mensagens</li>
+    </ul>
+
+    <h3>Testes de Regressão</h3>
+    <p>Garantir que:</p>
+    <ul>
+        <li>fluxo atual de processamento de mensagens não seja impactado</li>
+        <li>mensagens que não sejam botão continuem funcionando normalmente</li>
+        <li>relatórios existentes não quebrem</li>
+        <li>exportações existentes continuem funcionando corretamente</li>
+        <li>integrações com webhook e broker permaneçam estáveis</li>
+    </ul>
+
+    <h2 id="sec-12">12. Glossário do Sistema</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>TERMO/VERBETE</th>
+                <th>DESCRIÇÃO</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Webhook</td><td>Mecanismo que permite ao sistema receber eventos automaticamente quando algo acontece (ex: mensagem recebida no WhatsApp).</td></tr>
+            <tr><td>Inbound</td><td>Fluxo de entrada de dados ou mensagens no sistema.</td></tr>
+            <tr><td>Broker</td><td>Serviço intermediário responsável por distribuir mensagens entre sistemas (ex: fila de eventos).</td></tr>
+            <tr><td>gs_id</td><td>Identificador único da mensagem/template utilizado para correlacionar a resposta do cliente com o envio original.</td></tr>
+            <tr><td>Template (HSM)</td><td>Mensagem padrão do WhatsApp enviada de forma estruturada, geralmente em campanhas.</td></tr>
+            <tr><td>Button (Botão)</td><td>Opção clicável dentro do template que o cliente pode selecionar como resposta.</td></tr>
+            <tr><td>response</td><td>Campo da base de dados que armazena o texto do botão acionado pelo cliente.</td></tr>
+            <tr><td>Idempotência</td><td>Garantia de que uma mesma operação executada várias vezes gera o mesmo resultado, evitando duplicidade.</td></tr>
+            <tr><td>NULL</td><td>Valor que representa ausência de informação em um campo do banco de dados.</td></tr>
+            <tr><td>CSV (Comma-Separated Values)</td><td>Formato de arquivo para exportação de dados em tabela, separado por vírgulas.</td></tr>
+            <tr><td>Processamento</td><td>Execução das regras e fluxos do sistema ao receber uma mensagem.</td></tr>
+            <tr><td>Fluxo Padrão</td><td>Comportamento atual do sistema que deve ser mantido sem alterações.</td></tr>
+            <tr><td>Persistência</td><td>Ato de salvar dados de forma permanente no banco de dados.</td></tr>
+            <tr><td>Janela de Atualização</td><td>Período em que um registro pode ser alterado (neste caso, até 6 horas).</td></tr>
+            <tr><td>Mensagem Entrante</td><td>Mensagem recebida do cliente para o sistema.</td></tr>
+            <tr><td>Mensagem Não Elegível</td><td>Mensagem que não atende aos critérios para processamento específico (ex: não é botão).</td></tr>
+            <tr><td>Correlação</td><td>Associação entre dois dados relacionados (ex: resposta do cliente e template enviado).</td></tr>
+            <tr><td>Log Técnico</td><td>Registro de eventos ou erros do sistema para auditoria e análise.</td></tr>
+            <tr><td>Lambdas</td><td>Funções executadas em ambiente serverless, usadas para processar eventos (ex: webhook).</td></tr>
+            <tr><td>LGPD</td><td>Lei Geral de Proteção de Dados, regula o uso e armazenamento de dados pessoais no Brasil.</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec-13">13. Qualificação Técnica</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ETAPA</th>
+                <th>ENTREGA</th>
+                <th>ESTIMATIVA</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Planejamento</td><td>Revisão Técnica</td><td>1h</td></tr>
+            <tr><td>Banco De Dados</td><td>Alteração de schema</td><td>2h</td></tr>
+            <tr><td>BackEnd</td><td>Processamento webhook</td><td>8h</td></tr>
+            <tr><td>Relatório</td><td>Inclusão de coluna</td><td>2h</td></tr>
+            <tr><td>Testes</td><td>Integrado</td><td>2h</td></tr>
+            <tr><td>Deploy</td><td>GMUD</td><td>-</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="sec-14">14. Modelagem de Ameaças</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>RISCO</th>
+                <th>IMPACTO</th>
+                <th>MITIGAÇÃO</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>gs_id não encontrado</td><td>resposta perdida</td><td>log técnico para auditoria</td></tr>
+            <tr><td>múltiplas respostas</td><td>duplicidade</td><td>validação response IS NULL</td></tr>
+            <tr><td>alto volume de callbacks</td><td>carga em banco</td><td>índice por gs_id</td></tr>
+            <tr><td>resposta fora da janela</td><td>ausência de registro</td><td>comportamento esperado pela arquitetura</td></tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>2CX - Callflex+VoxAge | 2cx.com.br</p>
+    </div>
+</div>
+
+</body>
+</html>

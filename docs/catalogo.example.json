@@ -1,0 +1,15 @@
+{
+  "versao": 1,
+  "sistemas": [
+    { "slug": "sistema-exemplo", "nome": "Sistema Exemplo" },
+    { "slug": "portal-exemplo", "nome": "Portal Exemplo" }
+  ],
+  "clientes": [
+    {
+      "nome": "Todos",
+      "sistemas": ["*"],
+      "observacao": "A feature vale para todos os clientes do sistema"
+    },
+    { "nome": "Cliente Exemplo", "sistemas": ["sistema-exemplo"], "observacao": "" }
+  ]
+}

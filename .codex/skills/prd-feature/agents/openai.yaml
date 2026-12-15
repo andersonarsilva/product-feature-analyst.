@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD de Feature"
+  short_description: "Gera PRDs completos para features"
+  default_prompt: "Use $prd-feature para transformar uma demanda validada em PRD Markdown."

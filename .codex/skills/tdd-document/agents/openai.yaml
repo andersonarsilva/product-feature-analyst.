@@ -1,0 +1,4 @@
+interface:
+  display_name: "TDD de Feature"
+  short_description: "Gera o desenho tecnico a partir do PRD"
+  default_prompt: "Use $tdd-document para transformar um PRD concluido em Technical Design Document."

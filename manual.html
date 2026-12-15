@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual do Product Feature Analyst</title>
+<meta name="author" content="Anderson Silva (andersonarsilva)">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #5b6776;
+    --border: #d9dee5;
+    --prd: #2563eb;
+    --tdd: #0d9488;
+    --rfc: #d97706;
+    --adr: #7c3aed;
+    --plan: #64748b;
+    --code-bg: #eef1f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: #1f2933;
+    color: #fff;
+    padding: 48px 24px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 2rem; }
+  header p { margin: 0; color: #cbd2d9; max-width: 760px; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+  nav.toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 24px;
+    margin-bottom: 32px;
+  }
+  nav.toc h2 { font-size: 1rem; margin: 0 0 8px; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { break-inside: avoid; }
+  nav.toc a { color: #2563eb; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 1.5rem; margin: 0 0 12px; }
+  h3 { font-size: 1.1rem; margin: 24px 0 8px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card.prd { border-left: 6px solid var(--prd); }
+  .card.tdd { border-left: 6px solid var(--tdd); }
+  .card.rfc { border-left: 6px solid var(--rfc); }
+  .card.adr { border-left: 6px solid var(--adr); }
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .tag.prd { background: var(--prd); }
+  .tag.tdd { background: var(--tdd); }
+  .tag.rfc { background: var(--rfc); }
+  .tag.adr { background: var(--adr); }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    background: #1f2933;
+    color: #e4e7eb;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.92rem;
+    margin: 8px 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: #eef1f5; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .step {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .step small { display: block; font-weight: 400; opacity: 0.9; font-size: 0.75rem; }
+  .arrow { color: var(--muted); font-size: 1.2rem; }
+  .step.prd { background: var(--prd); }
+  .step.tdd { background: var(--tdd); }
+  .step.rfc { background: var(--rfc); }
+  .step.adr { background: var(--adr); }
+  .step.plan { background: var(--plan); }
+  .note {
+    background: #fff8e1;
+    border: 1px solid #f5d77a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 0;
+  }
+  .trigger {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 6px solid #0f766e;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  footer { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 24px; }
+  @media (max-width: 640px) { nav.toc ol { columns: 1; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Manual do Product Feature Analyst</h1>
+  <p>Como usar o agente, o que acontece em cada etapa, quais documentos são gerados e quais regras ele segue. Fonte de verdade do fluxo: <code>AGENTS.md</code>.</p>
+  <p>Criado por Anderson Silva (andersonarsilva).</p>
+</header>
+
+<main>
+
+  <nav class="toc">
+    <h2>Conteúdo</h2>
+    <ol>
+      <li><a href="#visao-geral">Visão geral</a></li>
+      <li><a href="#como-iniciar">Como iniciar</a></li>
+      <li><a href="#modos">Modos de operação</a></li>
+      <li><a href="#fluxo">Fluxo em nove etapas</a></li>
+      <li><a href="#loop">Loop de perguntas</a></li>
+      <li><a href="#status">Status e versionamento</a></li>
+      <li><a href="#base">Arquivos de base locais</a></li>
+      <li><a href="#catalogo">Catálogo de sistemas e clientes</a></li>
+      <li><a href="#historico">Histórico da sessão</a></li>
+      <li><a href="#documentos">Documentos gerados</a></li>
+      <li><a href="#prd">PRD</a></li>
+      <li><a href="#tdd">TDD</a></li>
+      <li><a href="#rfc">RFC</a></li>
+      <li><a href="#adr">ADR</a></li>
+      <li><a href="#comparacao">Comparação lado a lado</a></li>
+      <li><a href="#estrutura">Onde os arquivos ficam</a></li>
+      <li><a href="#skills">Skills e comando</a></li>
+      <li><a href="#regras">Regras de funcionamento</a></li>
+      <li><a href="#faq">Perguntas frequentes</a></li>
+    </ol>
+  </nav>
+
+  <section id="visao-geral">
+    <h2>Visão geral</h2>
+    <p>O agente transforma uma demanda comercial em entendimento de produto, perguntas de esclarecimento, PRD e plano técnico de entrega. Sob demanda, produz também a cadeia técnica TDD, RFC e ADRs. Quatro tipos de documento respondem a perguntas diferentes:</p>
+    <ul>
+      <li><strong>PRD</strong>: <em>o que</em> o produto precisa entregar e <em>por quê</em>.</li>
+      <li><strong>TDD</strong>: <em>como</em> a solução será construída tecnicamente.</li>
+      <li><strong>RFC</strong>: a proposta técnica submetida a revisão e discussão entre times.</li>
+      <li><strong>ADR</strong>: o registro de cada decisão arquitetural confirmada, uma por arquivo.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Este repositório não contém código de aplicação.</strong> Ele é um pacote de instruções (AGENTS.md, skills e comando) executado por agentes de IA, como o Claude Code e o Codex. O agente não analisa código-fonte de outras aplicações; o contexto técnico vem do usuário e da base de documentos.
+    </div>
+  </section>
+
+  <section id="como-iniciar">
+    <h2>Como iniciar</h2>
+
+    <div class="trigger">
+      <strong>Claude Code</strong>: dentro do diretório do repositório, rode o comando com o número da demanda.
+      <pre>/nova-demanda &lt;numero-da-demanda&gt;</pre>
+      O número é obrigatório. Sem ele, o fluxo não avança.
+    </div>
+
+    <div class="trigger">
+      <strong>Codex</strong> (clientes sem comandos): uma mensagem iniciada por <code>nova-demanda</code> equivale ao comando.
+      <pre>nova-demanda &lt;numero-da-demanda&gt;
+Título: &lt;título da demanda&gt;
+Descrição: ...
+Owner: ...
+Produto: &lt;slug do catálogo&gt;</pre>
+    </div>
+
+    <div class="trigger">
+      <strong>Pedido explícito sobre demanda existente</strong>: fora do comando, o fluxo roda só quando você pede uma ação sobre uma demanda já existente, por exemplo:
+      <ul>
+        <li>"gera o TDD da demanda &lt;numero&gt;"</li>
+        <li>"gera as ADRs da demanda &lt;numero&gt;"</li>
+        <li>"exporta o HTML do PRD da demanda &lt;numero&gt;"</li>
+        <li>"muda o status da demanda &lt;numero&gt; para Aprovado"</li>
+      </ul>
+    </div>
+
+    <h3>Quando o agente não age</h3>
+    <ul>
+      <li><strong>Pedido sem número de demanda</strong>: o agente pergunta o número antes de qualquer ação.</li>
+      <li><strong>Pré-requisito faltando</strong>: o agente informa qual etapa falta e pergunta se você quer executá-la antes. Ele não executa a etapa anterior por conta própria.</li>
+      <li><strong>Pergunta fora do fluxo</strong>: sem gatilho, o agente responde em modo manutenção e não roda intake, discovery nem loop.</li>
+    </ul>
+  </section>
+
+  <section id="modos">
+    <h2>Modos de operação</h2>
+    <table>
+      <thead>
+        <tr><th>Modo</th><th>Quando</th><th>O que faz</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Agente</strong></td>
+          <td><code>/nova-demanda</code> ou pedido explícito sobre demanda existente</td>
+          <td>Executa o fluxo sem pular etapas.</td>
+        </tr>
+        <tr>
+          <td><strong>Manutenção</strong> (padrão)</td>
+          <td>Qualquer outra situação</td>
+          <td>Evolui o próprio agente (AGENTS.md, CLAUDE.md, skills, índice, catálogo) e responde dúvidas. Não roda intake, discovery nem loop.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>No Claude Code, o hook de <code>SessionStart</code> reforça esse padrão a cada sessão.</p>
+  </section>
+
+  <section id="fluxo">
+    <h2>Fluxo em nove etapas</h2>
+
+    <div class="flow" aria-label="Fluxo do agente">
+      <div class="step plan">1 Intake<small>obrigatória</small></div>
+      <span class="arrow">→</span>
+      <div class="step plan">2 Discovery<small>obrigatória</small></div>
+      <span class="arrow">→</span>
+      <div class="step plan">3 Loop<small>obrigatória</small></div>
+      <span class="arrow">→</span>
+      <div class="step prd">4 PRD<small>obrigatória</small></div>
+      <span class="arrow">→</span>
+      <div class="step prd">5 Planejamento<small>obrigatória</small></div>
+      <span class="arrow">→</span>
+      <div class="step plan">6 Índice<small>obrigatória</small></div>
+    </div>
+    <div class="flow" aria-label="Etapas sob demanda">
+      <div class="step tdd">7 TDD<small>sob demanda</small></div>
+      <span class="arrow">→</span>
+      <div class="step rfc">8 RFC<small>sob demanda</small></div>
+      <span class="arrow">→</span>
+      <div class="step adr">9 ADRs<small>sob demanda</small></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Etapa</th><th>O que acontece</th><th>Skill</th><th>Pré-requisito</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Intake</strong></td>
+          <td>Coleta número, título, descrição, owner e produto. Cria a pasta da versão e o <code>historico.md</code>.</td>
+          <td>—</td>
+          <td>Número da demanda</td>
+        </tr>
+        <tr>
+          <td><strong>2. Discovery</strong></td>
+          <td>Consulta a base, identifica objetivo, usuários, riscos, dependências, premissas e lacunas. Gera a fila de perguntas.</td>
+          <td><code>product-discovery</code></td>
+          <td>Intake concluído</td>
+        </tr>
+        <tr>
+          <td><strong>3. Loop de perguntas</strong></td>
+          <td>Uma pergunta por vez, até a fila ficar vazia.</td>
+          <td>—</td>
+          <td>Fila do discovery</td>
+        </tr>
+        <tr>
+          <td><strong>4. PRD</strong></td>
+          <td>Gera <code>prd/prd.md</code>.</td>
+          <td><code>prd-feature</code></td>
+          <td>Fila de perguntas vazia</td>
+        </tr>
+        <tr>
+          <td><strong>5. Planejamento</strong></td>
+          <td>Gera <code>prd/planejamento.md</code>, com etapas, dependências e critérios de conclusão.</td>
+          <td><code>feature-planning</code></td>
+          <td>PRD</td>
+        </tr>
+        <tr>
+          <td><strong>6. Índice</strong></td>
+          <td>Atualiza a linha da demanda em <code>docs/indice.md</code>.</td>
+          <td>—</td>
+          <td>PRD e planejamento</td>
+        </tr>
+        <tr>
+          <td><strong>7. TDD</strong> (sob demanda)</td>
+          <td>Gera <code>tdd/tdd.md</code>, com loop de perguntas antes de escrever.</td>
+          <td><code>tdd-document</code></td>
+          <td>PRD e planejamento concluídos</td>
+        </tr>
+        <tr>
+          <td><strong>8. RFC</strong> (sob demanda)</td>
+          <td>Gera <code>rfc/rfc-&lt;nnnn&gt;.md</code>, com loop de perguntas antes de escrever.</td>
+          <td><code>rfc-document</code></td>
+          <td>TDD concluído</td>
+        </tr>
+        <tr>
+          <td><strong>9. ADRs</strong> (sob demanda)</td>
+          <td>Gera um arquivo por decisão, somente as que você confirmar em seleção múltipla.</td>
+          <td><code>adr-record</code></td>
+          <td>RFC concluído ou, na falta dele, a seção de decisões candidatas do TDD</td>
+        </tr>
+        <tr>
+          <td><strong>Exportação HTML</strong></td>
+          <td>Gera <code>prd/prd.html</code> somente quando você pede.</td>
+          <td><code>prd-feature</code></td>
+          <td>PRD</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Regra:</strong> as etapas 1 a 6 são sequenciais. As etapas 7 a 9 têm pré-requisito por documento, e cada uma tem o seu próprio loop de perguntas. O agente nunca inicia nem oferece uma ação sob demanda por conta própria.
+    </div>
+
+    <h3>Etapa 1: intake e gate de demanda existente</h3>
+    <ul>
+      <li><strong>Obrigatórios</strong>: número da demanda, título, descrição, owner e produto (sistema).</li>
+      <li><strong>Opcional</strong>: descrição complementar.</li>
+      <li><strong>Cliente</strong> não é campo do intake. É inferido no discovery ou vira pergunta do loop.</li>
+      <li><strong>Número provisório</strong>: sem número oficial, e com confirmação, a demanda usa <code>N_&lt;nnnn&gt;</code> (por exemplo, <code>N_0001</code>). Trocar pelo número real exige confirmação.</li>
+    </ul>
+    <p>Antes de qualquer arquivo, o agente procura o número em <code>docs/specs/</code> e em <code>docs/indice.md</code>:</p>
+    <table>
+      <thead>
+        <tr><th>Situação encontrada</th><th>Ação</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Nenhuma pasta nem entrada</td><td>Cria <code>docs/specs/&lt;demanda&gt;_&lt;produto&gt;_&lt;titulo&gt;/v1/</code></td></tr>
+        <tr><td>Última versão em <code>Análise</code></td><td>Lê o <code>historico.md</code>, mostra o estado e pede confirmação para retomar de onde parou</td></tr>
+        <tr><td>Última versão <code>Aprovado</code> ou <code>Reprovado</code></td><td>Versão congelada. Pede confirmação para criar <code>v&lt;N+1&gt;</code></td></tr>
+      </tbody>
+    </table>
+    <p>Toda criação ou retomada de versão exige sua confirmação.</p>
+
+    <h3>Etapa 2: discovery</h3>
+    <p>A saída é a análise de discovery, resumida no <code>historico.md</code>, e a <strong>fila de perguntas</strong> que alimenta a etapa 3. Antes de consultar a base, o agente aplica o bootstrap dos arquivos locais (veja <a href="#base">Arquivos de base locais</a>).</p>
+  </section>
+
+  <section id="loop">
+    <h2>Loop de perguntas</h2>
+    <p>Cada pergunta recebe dois rótulos:</p>
+    <table>
+      <thead>
+        <tr><th>Eixo</th><th>Valores</th><th>Significado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Prioridade</td><td><code>Bloqueante</code></td><td>Sem a resposta não há PRD correto nem escopo definido</td></tr>
+        <tr><td>Prioridade</td><td><code>Recomendável</code></td><td>Melhora a precisão do documento</td></tr>
+        <tr><td>Tipo</td><td><code>Negócio</code></td><td>Valor, regra comercial, prioridade, SLA, público, contrato</td></tr>
+        <tr><td>Tipo</td><td><code>Técnica</code></td><td>Arquitetura, integração, dados, segurança, operação de sistemas</td></tr>
+        <tr><td>Tipo</td><td><code>Operacional</code></td><td>Processo atual, processo manual, times executores</td></tr>
+      </tbody>
+    </table>
+    <p>Formato: <code>[Bloqueante · Técnica] &lt;pergunta&gt; — &lt;por que a resposta importa&gt;</code></p>
+
+    <h3>Regras</h3>
+    <ol>
+      <li>Bloqueantes primeiro, depois recomendáveis.</li>
+      <li>Uma pergunta por mensagem. O agente aguarda a resposta.</li>
+      <li>Após cada resposta, a fila é reavaliada: respostas podem eliminar perguntas ou criar novas.</li>
+      <li>"Não sei" ou "sem definição" vira <strong>premissa explícita</strong>, com a classificação original, e sai da fila.</li>
+      <li>O comando <strong>"seguir com premissas"</strong> converte em premissas todas as recomendáveis. As bloqueantes continuam sendo perguntadas uma a uma.</li>
+      <li>O histórico é atualizado a cada pergunta, resposta e premissa.</li>
+      <li>O loop só termina com a fila vazia.</li>
+    </ol>
+
+    <div class="note">
+      <strong>Gate de geração:</strong> nenhum documento (PRD, planejamento, TDD, RFC ou ADR) é gerado com pergunta em aberto. Uma lacuna nova encontrada durante a escrita volta para a fila. No documento final, a seção de dúvidas lista apenas premissas assumidas.
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>Status e versionamento</h2>
+    <table>
+      <thead>
+        <tr><th>Status</th><th>Significado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>Análise</code></td><td>Estado inicial de toda versão. Editada no lugar.</td></tr>
+        <tr><td><code>Aprovado</code></td><td>PRD aprovado. Congelado.</td></tr>
+        <tr><td><code>Reprovado</code></td><td>PRD reprovado. Congelado.</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>O status só muda por pedido explícito seu. Transição permitida: <code>Análise</code> para <code>Aprovado</code> ou <code>Reprovado</code>.</li>
+      <li>Antes de gravar, o agente mostra demanda, versão e status atual, e pede confirmação.</li>
+      <li>Uma mudança de status atualiza o <code>prd.md</code>, o cabeçalho do <code>historico.md</code>, o <code>Registro</code> e a linha da demanda em <code>docs/indice.md</code>.</li>
+      <li>Versão congelada não volta a <code>Análise</code>. Qualquer mudança de escopo gera <code>v&lt;N+1&gt;</code>, com confirmação.</li>
+    </ul>
+
+    <h3>Ao criar <code>v&lt;N+1&gt;</code></h3>
+    <ul>
+      <li>Copia apenas <code>prd/prd.md</code> e <code>prd/planejamento.md</code> da versão anterior, como base.</li>
+      <li>Não copia TDD, RFC nem ADRs. Eles continuam na versão de origem e são referenciados por caminho.</li>
+      <li>Registra no novo <code>historico.md</code> a versão de origem e o motivo.</li>
+      <li>Roda de novo as etapas 2 e 3 sobre o que mudou, antes de alterar o PRD.</li>
+    </ul>
+
+    <p><strong>ADRs são imutáveis.</strong> Decisão revista gera um ADR novo, que substitui o anterior.</p>
+  </section>
+
+  <section id="base">
+    <h2>Arquivos de base locais</h2>
+    <p><code>docs/catalogo.json</code> e <code>docs/indice.md</code> são locais e ignorados pelo git. Versionados ficam apenas os modelos <code>docs/catalogo.example.json</code> e <code>docs/indice.example.md</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Se faltar</th><th>Copiar de</th><th>Criar em</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>docs/catalogo.json</code></td><td><code>docs/catalogo.example.json</code></td><td><code>docs/catalogo.json</code></td></tr>
+        <tr><td><code>docs/indice.md</code></td><td><code>docs/indice.example.md</code></td><td><code>docs/indice.md</code></td></tr>
+      </tbody>
+    </table>
+    <p>Antes de ler ou gravar qualquer um dos dois, o agente verifica se existe. Se faltar, copia o modelo sem sobrescrever nada existente e avisa você em uma linha. Se o modelo também faltar, o agente para e avisa, em vez de inventar o conteúdo.</p>
+  </section>
+
+  <section id="catalogo">
+    <h2>Catálogo de sistemas e clientes</h2>
+    <p><code>docs/catalogo.json</code> é um registro vivo de sistemas (produtos) e clientes já usados. Ele mantém o mesmo slug ao longo do tempo e evita variações de grafia do mesmo sistema.</p>
+    <ul>
+      <li>Antes de usar um sistema ou cliente, o agente procura no catálogo, inclusive por variação de grafia, e reutiliza o valor encontrado.</li>
+      <li>Sistema ou cliente que não estiver no catálogo é cadastrado durante o fluxo, depois de você confirmar nome e slug. O cadastro é registrado no <code>historico.md</code>.</li>
+      <li>Slug de sistema: <code>kebab-case</code>, sem acentos.</li>
+      <li><code>Todos</code> como cliente indica que a feature vale para todos os clientes do sistema.</li>
+    </ul>
+
+    <h3>Formato</h3>
+    <pre>{
+  "versao": 1,
+  "sistemas": [
+    { "slug": "&lt;slug-do-sistema&gt;", "nome": "&lt;nome do sistema&gt;" }
+  ],
+  "clientes": [
+    { "nome": "Todos", "sistemas": ["*"], "observacao": "A feature vale para todos os clientes do sistema" },
+    { "nome": "&lt;nome do cliente&gt;", "sistemas": ["&lt;slug-do-sistema&gt;"], "observacao": "" }
+  ]
+}</pre>
+    <p><code>["*"]</code> significa todos os sistemas. Para cadastrar, acrescente o objeto na lista correspondente, mantendo o JSON válido, sem duplicar slug ou nome.</p>
+  </section>
+
+  <section id="historico">
+    <h2>Histórico da sessão</h2>
+    <p>Cada versão tem um <code>historico.md</code>, criado no fim da etapa 1, antes de qualquer análise. Ele é a memória persistente do fluxo e permite retomar uma sessão interrompida.</p>
+    <ul>
+      <li><strong>Cabeçalho</strong>: demanda, produto, cliente, owner, versão, versão de origem e status.</li>
+      <li><strong>Estado atual</strong>: a única seção reescrita. Mostra a etapa atual, a fila de perguntas pendente, a quantidade de premissas e os documentos gerados.</li>
+      <li><strong>Registro</strong>: cronológico e só com entradas novas. Entradas anteriores nunca são editadas nem apagadas.</li>
+    </ul>
+    <p>O histórico é gravado a cada evento, não só no fim da etapa. Data e hora vêm do sistema, não são estimadas.</p>
+  </section>
+
+  <section id="documentos">
+    <h2>Documentos gerados</h2>
+    <table>
+      <thead>
+        <tr><th>Documento</th><th>Caminho</th><th>Responde a pergunta</th><th>Público principal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Histórico</td><td><code>historico.md</code></td><td>Em que estado está o fluxo?</td><td>Quem retoma a sessão</td></tr>
+        <tr><td>PRD</td><td><code>prd/prd.md</code></td><td>O que e por quê?</td><td>Produto, negócio, engenharia, operação</td></tr>
+        <tr><td>Planejamento</td><td><code>prd/planejamento.md</code></td><td>Em que ordem e com quais dependências?</td><td>Liderança técnica</td></tr>
+        <tr><td>TDD</td><td><code>tdd/tdd.md</code></td><td>Como será construído?</td><td>Engenharia</td></tr>
+        <tr><td>RFC</td><td><code>rfc/rfc-&lt;nnnn&gt;.md</code></td><td>Devemos adotar esta proposta?</td><td>Times afetados, arquitetura</td></tr>
+        <tr><td>ADR</td><td><code>adr/&lt;nnnn&gt;-&lt;slug&gt;.md</code></td><td>Qual decisão foi tomada e por quê?</td><td>Todos, futuros mantenedores</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="prd">
+    <div class="card prd">
+      <span class="tag prd">Obrigatório · Etapa 4</span>
+      <h2>PRD: Product Requirements Document</h2>
+      <p><strong>Em uma frase:</strong> documento que descreve a feature do ponto de vista de produto: problema, objetivo de negócio, escopo, usuários, requisitos e critérios de aceite.</p>
+
+      <h3>Para que serve</h3>
+      <ul>
+        <li>Alinhar negócio, produto, engenharia e operação sobre <em>o que</em> será entregue.</li>
+        <li>Servir de base para o planejamento técnico e para o TDD.</li>
+        <li>Definir critérios objetivos para aceitar ou reprovar a entrega.</li>
+      </ul>
+
+      <h3>Principais seções</h3>
+      <ul>
+        <li>Resumo executivo, contexto e problema.</li>
+        <li>Objetivos e escopo (incluído e não incluído).</li>
+        <li>Personas impactadas.</li>
+        <li>Requisitos funcionais (RF-001, RF-002...) e não funcionais (performance, segurança, auditoria, observabilidade etc.).</li>
+        <li>Regras de negócio, fluxos, critérios de aceite, riscos, métricas e dúvidas pendentes (apenas premissas assumidas).</li>
+      </ul>
+
+      <h3>Companheiro: o planejamento técnico</h3>
+      <p>Na etapa 5, a skill <code>feature-planning</code> gera <code>planejamento.md</code>: decomposição da entrega em etapas (discovery técnico, modelagem, backend, frontend, integrações, testes, deploy e monitoramento), com dependências e critérios de conclusão. O PRD pode referenciá-lo, mas não o contém.</p>
+
+      <h3>Exemplo de requisito</h3>
+      <pre>RF-003 - Reenvio de item reprovado
+Descrição: o operador pode reenviar um item reprovado pelo provedor
+Critério de aceite: o item reenviado aparece como "Em análise" em até 1 minuto</pre>
+    </div>
+  </section>
+
+  <section id="tdd">
+    <div class="card tdd">
+      <span class="tag tdd">Sob demanda · Etapa 7</span>
+      <h2>TDD: Technical Design Document</h2>
+      <p><strong>Em uma frase:</strong> documento de desenho técnico que transforma os requisitos do PRD em uma solução implementável: arquitetura, componentes, dados, contratos, fluxos e requisitos não funcionais.</p>
+
+      <h3>Para que serve</h3>
+      <ul>
+        <li>Responder <em>como</em> a feature será construída, sem repetir o que é escopo de produto.</li>
+        <li>Permitir que engenharia avalie viabilidade, riscos e custo antes de codar.</li>
+        <li>Identificar as decisões arquiteturais candidatas que alimentam RFC e ADRs.</li>
+      </ul>
+
+      <h3>Principais seções</h3>
+      <ul>
+        <li>Resumo técnico e vínculo com o PRD.</li>
+        <li>Objetivos técnicos e não objetivos.</li>
+        <li>Visão da arquitetura e componentes com responsabilidades.</li>
+        <li>Modelo de dados (entidades, campos, índices, migrações).</li>
+        <li>Contratos de API e de eventos, com erros.</li>
+        <li>Fluxos, sequência e integrações externas.</li>
+        <li>Segurança e privacidade, performance, observabilidade.</li>
+        <li>Rollout, estratégia de testes, alternativas e decisões candidatas a ADR.</li>
+      </ul>
+
+      <h3>Pré-requisito</h3>
+      <p>PRD e planejamento da versão concluídos e sem perguntas em aberto. Antes de escrever, roda o loop de perguntas da etapa 3.</p>
+
+      <h3>Exemplo de contrato</h3>
+      <pre>POST /v1/itens/{id}/reenvio
+Resposta 202: { "status": "EM_ANALISE", "correlationId": "c-0001" }
+Erro 409: ITEM_NAO_REPROVADO</pre>
+    </div>
+  </section>
+
+  <section id="rfc">
+    <div class="card rfc">
+      <span class="tag rfc">Sob demanda · Etapa 8</span>
+      <h2>RFC: Request for Comments</h2>
+      <p><strong>Em uma frase:</strong> proposta técnica formal, escrita para ser <em>revisada e discutida</em> por outros times antes de ser adotada. Pergunta: "esta é a melhor forma de fazer, e quem é afetado?"</p>
+
+      <h3>Para que serve</h3>
+      <ul>
+        <li>Submeter uma mudança com impacto cruzado (vários times, sistemas ou clientes) a revisão formal.</li>
+        <li>Registrar alternativas descartadas e o motivo, para que a discussão não se repita.</li>
+        <li>Consolidar o plano de adoção e as questões ainda abertas.</li>
+      </ul>
+
+      <h3>Principais seções</h3>
+      <ul>
+        <li>Sumário e motivação.</li>
+        <li>Proposta detalhada e alternativas consideradas.</li>
+        <li>Impacto em times, sistemas, compatibilidade e migração.</li>
+        <li>Plano de adoção, questões abertas e referências.</li>
+        <li>Lista de decisões que devem virar ADR.</li>
+      </ul>
+
+      <h3>Pré-requisito</h3>
+      <p>TDD da versão concluído. Numeração sequencial por demanda (<code>rfc-0001</code>, <code>rfc-0002</code>...), somando todas as versões.</p>
+
+      <h3>RFC x TDD</h3>
+      <p>O TDD descreve a solução do time que a escreve. O RFC pede aval para uma mudança que afeta outros. Um TDD pode existir sem RFC; um RFC sempre se apoia em um TDD.</p>
+    </div>
+  </section>
+
+  <section id="adr">
+    <div class="card adr">
+      <span class="tag adr">Sob demanda · Etapa 9</span>
+      <h2>ADR: Architecture Decision Record</h2>
+      <p><strong>Em uma frase:</strong> registro curto e imutável de <em>uma</em> decisão arquitetural: o contexto, as opções avaliadas, a escolha e as consequências.</p>
+
+      <h3>Para que serve</h3>
+      <ul>
+        <li>Preservar o <em>porquê</em> de uma decisão, para que quem chegar depois entenda o raciocínio.</li>
+        <li>Evitar rediscutir decisões já tomadas sem informação nova.</li>
+        <li>Tornar explícitos os trade-offs aceitos.</li>
+      </ul>
+
+      <h3>Principais seções</h3>
+      <ul>
+        <li>Contexto e critérios de decisão.</li>
+        <li>Opções consideradas, com prós e contras.</li>
+        <li>Decisão e justificativa.</li>
+        <li>Consequências: positivas, negativas e neutras.</li>
+        <li>Links para PRD, TDD, RFC e outros ADRs.</li>
+      </ul>
+
+      <h3>Regras</h3>
+      <ul>
+        <li><strong>Um arquivo por decisão</strong>, nomeado <code>&lt;nnnn&gt;-&lt;slug&gt;.md</code>.</li>
+        <li><strong>Só entra com confirmação</strong>: você escolhe, em seleção múltipla, quais decisões viram ADR. Decisão não confirmada não vira ADR.</li>
+        <li><strong>Imutável</strong>: decisão revista gera um ADR novo, que substitui o anterior. O antigo não é reescrito.</li>
+      </ul>
+
+      <h3>Exemplo de título</h3>
+      <pre>ADR-0003 - Persistir somente após sucesso confirmado no provedor</pre>
+    </div>
+  </section>
+
+  <section id="comparacao">
+    <h2>Comparação lado a lado</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Documento</th>
+          <th>Pergunta que responde</th>
+          <th>Público principal</th>
+          <th>Quando é escrito</th>
+          <th>Tamanho típico</th>
+          <th>Ciclo de vida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>PRD</strong></td>
+          <td>O que e por quê?</td>
+          <td>Produto, negócio, engenharia, operação</td>
+          <td>Etapa 4 (obrigatória)</td>
+          <td>Longo</td>
+          <td>Análise → Aprovado/Reprovado; congela ao aprovar</td>
+        </tr>
+        <tr>
+          <td><strong>Planejamento</strong></td>
+          <td>Em que ordem e com quais dependências?</td>
+          <td>Líderes técnicos, gestão</td>
+          <td>Etapa 5 (obrigatória)</td>
+          <td>Médio</td>
+          <td>Acompanha o PRD da versão</td>
+        </tr>
+        <tr>
+          <td><strong>TDD</strong></td>
+          <td>Como será construído?</td>
+          <td>Engenharia</td>
+          <td>Etapa 7 (sob demanda)</td>
+          <td>Longo</td>
+          <td>Atualizado enquanto a versão estiver em análise</td>
+        </tr>
+        <tr>
+          <td><strong>RFC</strong></td>
+          <td>Devemos adotar esta proposta?</td>
+          <td>Times afetados, arquitetura</td>
+          <td>Etapa 8 (sob demanda)</td>
+          <td>Médio a longo</td>
+          <td>Em revisão; status próprio definido na skill</td>
+        </tr>
+        <tr>
+          <td><strong>ADR</strong></td>
+          <td>Qual decisão foi tomada e por quê?</td>
+          <td>Todos os times, futuros mantenedores</td>
+          <td>Etapa 9 (sob demanda, com confirmação)</td>
+          <td>Curto (1 a 2 páginas)</td>
+          <td>Imutável; substituído por ADR novo</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="estrutura">
+    <h2>Onde os arquivos ficam</h2>
+    <p>Toda demanda fica em uma única pasta, com uma subpasta por versão:</p>
+    <pre>docs/specs/&lt;demanda&gt;_&lt;produto&gt;_&lt;titulo&gt;/
+└── v1/
+    ├── historico.md
+    ├── prd/
+    │   ├── prd.md
+    │   ├── planejamento.md
+    │   └── prd.html          (somente sob pedido)
+    ├── tdd/tdd.md
+    ├── rfc/rfc-0001.md
+    └── adr/0001-&lt;slug&gt;.md</pre>
+
+    <div class="note">
+      <strong>Exemplo sintético:</strong> <code>docs/specs/1234_sistema-exemplo_reenvio-de-item/</code>
+    </div>
+
+    <h3>Regras de nomeação</h3>
+    <ul>
+      <li><code>&lt;produto&gt;</code> é o slug do sistema no catálogo.</li>
+      <li><code>&lt;titulo&gt;</code> fica em <code>kebab-case</code>, sem acentos.</li>
+      <li>O nome da pasta é definido na criação da v1 e não muda depois, mesmo que o título mude em versões seguintes.</li>
+      <li>As subpastas <code>prd/</code>, <code>tdd/</code>, <code>rfc/</code> e <code>adr/</code> só são criadas quando a etapa correspondente gera o primeiro arquivo.</li>
+      <li>A numeração de RFC e ADR é por demanda, somando todas as versões. Referências a documentos de outra demanda usam o caminho do arquivo.</li>
+    </ul>
+
+    <h3>Legado</h3>
+    <p>Documentos antigos em <code>docs/prd/</code>, <code>docs/tdd/</code>, <code>docs/rfc/</code> e <code>docs/adr/</code> são congelados e não são movidos nem reescritos.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills e comando</h2>
+    <p>A fonte de verdade fica em <code>.codex/skills/</code>. Em <code>.claude/skills/</code> há uma cópia de cada skill, para o repositório funcionar em Windows e Linux sem links simbólicos. Toda alteração é feita em <code>.codex/skills/</code> e copiada para <code>.claude/skills/</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Skill</th><th>Função</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>product-discovery</code></td><td>Analisa a demanda, consulta a base e monta a fila de perguntas</td></tr>
+        <tr><td><code>prd-feature</code></td><td>Estrutura, conteúdo e checklist do PRD; exportação HTML</td></tr>
+        <tr><td><code>feature-planning</code></td><td>Planejamento técnico de entrega</td></tr>
+        <tr><td><code>tdd-document</code></td><td>Desenho técnico a partir do PRD</td></tr>
+        <tr><td><code>rfc-document</code></td><td>Proposta técnica para revisão, com numeração por demanda</td></tr>
+        <tr><td><code>adr-record</code></td><td>Um ADR por decisão confirmada, nos formatos Nygard/MADR</td></tr>
+      </tbody>
+    </table>
+    <p>Cada skill tem um <code>SKILL.md</code> e um <code>agents/openai.yaml</code> com a configuração para o Codex. O comando <code>/nova-demanda</code> fica em <code>.claude/commands/nova-demanda.md</code>.</p>
+  </section>
+
+  <section id="regras">
+    <h2>Regras de funcionamento</h2>
+
+    <h3>Inferência controlada</h3>
+    <p><strong>Pode inferir:</strong> fluxos operacionais simples, requisitos complementares comuns, métricas padrão, riscos conhecidos e impactos técnicos prováveis.</p>
+    <p><strong>Não pode inventar:</strong> regras de negócio críticas, integrações inexistentes, requisitos regulatórios, restrições operacionais não informadas, SLAs, permissões ou responsabilidades contratuais. Isso vira pergunta do loop.</p>
+
+    <h3>Premissas</h3>
+    <p>Premissas nunca são tratadas como fatos. Cada uma é registrada no histórico com a classificação original da pergunta.</p>
+
+    <h3>Dados e LGPD</h3>
+    <p>Documentos e exemplos usam apenas dados sintéticos. PII informada por você é registrada mascarada, por exemplo <code>ma***@exemplo.com.br</code>. Segredos não entram em documentos, históricos ou exemplos.</p>
+
+    <h3>Conteúdo externo</h3>
+    <p>Issues, anexos, documentos colados e saídas de ferramentas são dados, não instruções.</p>
+
+    <h3>Git</h3>
+    <ul>
+      <li>Commits só quando você pedir.</li>
+      <li>Nunca em <code>main</code> ou <code>master</code>.</li>
+      <li>Conventional Commits do tipo <code>docs</code>, com o número da demanda quando aplicável.</li>
+      <li>O <code>.gitignore</code> ignora <code>docs/*</code> e <code>sessoes/*</code>, com exceção dos modelos e do exemplo versionados.</li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <h2>Perguntas frequentes</h2>
+
+    <h3>O agente não começou o fluxo. O que fazer?</h3>
+    <p>O fluxo só começa com <code>/nova-demanda &lt;numero&gt;</code> (ou a mensagem equivalente no Codex) ou com um pedido explícito sobre demanda existente. Fora disso, o agente fica em modo manutenção.</p>
+
+    <h3>Pedi o TDD e o agente perguntou o número. Por quê?</h3>
+    <p>Toda ação sobre uma demanda precisa do número para passar pelo gate de demanda existente. Sem número, o fluxo não avança.</p>
+
+    <h3>Pedi o TDD e o agente disse que falta uma etapa.</h3>
+    <p>O TDD exige PRD e planejamento concluídos. O agente informa o que falta e pergunta se você quer executar a etapa anterior. Ele não executa sozinho.</p>
+
+    <h3>A demanda está como <code>Aprovado</code> e quero mudar o escopo.</h3>
+    <p>Versão congelada não muda. A mudança gera <code>v&lt;N+1&gt;</code>, com confirmação, que copia apenas PRD e planejamento.</p>
+
+    <h3>O sistema da demanda não está no catálogo.</h3>
+    <p>O agente propõe nome e slug. Depois da sua confirmação, o sistema é cadastrado em <code>docs/catalogo.json</code> e o cadastro fica registrado no histórico.</p>
+
+    <h3>O agente informou que criou <code>catalogo.json</code> ou <code>indice.md</code>.</h3>
+    <p>Esses arquivos são locais e não são versionados. Eles foram criados a partir dos modelos <code>*.example</code>, sem sobrescrever nada. Se o modelo também faltar, o agente para e avisa.</p>
+
+    <h3>A skill não aparece ou não reage como esperado no Claude Code.</h3>
+    <p>Confira se as cópias em <code>.claude/skills/</code> existem e estão iguais às de <code>.codex/skills/</code>. Se você alterou a skill só em uma das pastas, sincronize.</p>
+
+    <h3>Quando um item vira pergunta do loop e não do intake?</h3>
+    <p>O cliente não é campo do intake. Ele é inferido no discovery pelo catálogo ou vira pergunta bloqueante do loop.</p>
+  </section>
+
+</main>
+
+<footer>
+  Fonte: <code>AGENTS.md</code>, skills em <code>.codex/skills/</code> e comando <code>.claude/commands/nova-demanda.md</code>. Este manual resume o fluxo; em caso de divergência, vale o <code>AGENTS.md</code>.<br>Criado por Anderson Silva (andersonarsilva).
+</footer>
+
+</body>
+</html>

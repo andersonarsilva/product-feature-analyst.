@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{NOME_INICIATIVA}} - {{PRODUTO}} - {{CLIENTE}}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 60px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-top: 8px solid #0b4f6c;
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        .header h1 {
+            color: #0b4f6c;
+            font-size: 32px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header h2 {
+            border: none;
+            color: #17a2b8;
+            margin: 0;
+            padding: 0;
+            font-size: 20px;
+        }
+        .header p {
+            margin: 5px 0;
+            color: #777;
+            font-weight: bold;
+        }
+        h2 {
+            color: #0b4f6c;
+            border-left: 5px solid #17a2b8;
+            padding-left: 12px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        h3 {
+            color: #028090;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+        h4 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #0b4f6c;
+            color: #ffffff;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fbfd;
+        }
+        ul, ol {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .box {
+            background: #fafafa;
+            border: 1px solid #e1e8ed;
+            border-left: 4px solid #0b4f6c;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        .box-title {
+            font-weight: bold;
+            color: #0b4f6c;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .box-section {
+            font-weight: bold;
+            margin-top: 15px;
+            color: #444;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #ffffff;
+            background-color: #17a2b8;
+        }
+        .badge-alta { background-color: #c0392b; }
+        .badge-media { background-color: #d68910; }
+        .badge-baixa { background-color: #229954; }
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #e9ecef;
+        }
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+            padding: 0;
+            color: #333;
+            font-size: 22px;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+            columns: 2;
+        }
+        .toc li {
+            margin-bottom: 8px;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #0b4f6c;
+            font-weight: 500;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+            color: #17a2b8;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>{{NOME_INICIATIVA}}</h1>
+        <h2>{{PRODUTO}} / {{CLIENTE}}</h2>
+        <p>PRD - PRODUCT REQUIREMENTS DOCUMENT</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Owner</th>
+                <th>Contributors</th>
+                <th>Stakeholders</th>
+                <th>Demanda</th>
+                <th>Status</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{OWNER}}</td>
+                <td>{{CONTRIBUTORS}}</td>
+                <td>{{STAKEHOLDERS}}</td>
+                <td>{{DEMANDA}}</td>
+                <td>{{STATUS}}</td>
+                <td>{{LAST_UPDATED}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="toc">
+        <h2>Sumário</h2>
+        <ul>
+            <li><a href="#sec-1">1. Resumo executivo</a></li>
+            <li><a href="#sec-2">2. Contexto</a></li>
+            <li><a href="#sec-3">3. Problema</a></li>
+            <li><a href="#sec-4">4. Objetivos</a></li>
+            <li><a href="#sec-5">5. Escopo</a></li>
+            <li><a href="#sec-6">6. Personas impactadas</a></li>
+            <li><a href="#sec-7">7. Requisitos funcionais</a></li>
+            <li><a href="#sec-8">8. Requisitos não funcionais</a></li>
+            <li><a href="#sec-9">9. Regras de negócio</a></li>
+            <li><a href="#sec-10">10. Fluxo funcional</a></li>
+            <li><a href="#sec-11">11. Fluxo técnico</a></li>
+            <li><a href="#sec-12">12. Critérios de aceite</a></li>
+            <li><a href="#sec-13">13. Dependências</a></li>
+            <li><a href="#sec-14">14. Impactos técnicos</a></li>
+            <li><a href="#sec-15">15. Riscos</a></li>
+            <li><a href="#sec-16">16. Métricas de sucesso</a></li>
+            <li><a href="#sec-17">17. Estimativa inicial</a></li>
+            <li><a href="#sec-18">18. Story mapping</a></li>
+            <li><a href="#sec-19">19. Considerações de arquitetura</a></li>
+            <li><a href="#sec-20">20. Insumos para arquitetura e diagramação</a></li>
+            <li><a href="#sec-21">21. Dúvidas pendentes</a></li>
+            <li><a href="#sec-22">22. Conclusão</a></li>
+        </ul>
+    </div>
+
+    <h2 id="sec-1">1. Resumo executivo</h2>
+    <p>{{RESUMO_EXECUTIVO}}</p>
+
+    <h2 id="sec-2">2. Contexto</h2>
+    <p>{{CONTEXTO}}</p>
+    <!-- INICIO: PREMISSA_CONTEXTO (repetir por premissa assumida) -->
+    <ul>
+        <li>{{PREMISSA_DESCRICAO}}</li>
+    </ul>
+    <!-- FIM: PREMISSA_CONTEXTO -->
+
+    <h2 id="sec-3">3. Problema</h2>
+    <p>{{PROBLEMA}}</p>
+
+    <h2 id="sec-4">4. Objetivos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Objetivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- INICIO: OBJETIVO_ITEM (repetir por OBJ-XXX) -->
+            <tr>
+                <td>{{OBJ_ID}}</td>
+                <td>{{OBJ_DESCRICAO}}</td>
+            </tr>
+            <!-- FIM: OBJETIVO_ITEM -->
+        </tbody>
+    </table>
+
+    <h2 id="sec-5">5. Escopo</h2>
+    <h3>Incluído</h3>
+    <!-- INICIO: ESCOPO_ETAPA (repetir por etapa) -->
+    <h4>{{ETAPA_NOME}}</h4>
+    <p>{{ETAPA_DESCRICAO}}</p>
+    <!-- FIM: ESCOPO_ETAPA -->
+
+    <h3>Não incluído</h3>
+    <ul>
+        <!-- INICIO: FORA_ESCOPO_ITEM (repetir por item) -->
+        <li>{{FORA_ESCOPO_DESCRICAO}}</li>
+        <!-- FIM: FORA_ESCOPO_ITEM -->
+    </ul>
+
+    <h2 id="sec-6">6. Personas impactadas</h2>
+    <!-- INICIO: PERSONA_ITEM (repetir por persona aplicável) -->
+    <div class="box">
+        <div class="box-title">{{PERSONA_NOME}}</div>
+        <p>{{PERSONA_DESCRICAO}}</p>
+    </div>
+    <!-- FIM: PERSONA_ITEM -->
+
+    <h2 id="sec-7">7. Requisitos funcionais</h2>
+    <!-- INICIO: RF_ITEM (repetir por RF-XXX) -->
+    <div class="box">
+        <div class="box-title">{{RF_ID}}</div>
+        <p>{{RF_DESCRICAO}}</p>
+        <p><span class="badge badge-{{RF_PRIORIDADE_CLASSE}}">{{RF_PRIORIDADE}}</span></p>
+    </div>
+    <!-- FIM: RF_ITEM -->
+
+    <h2 id="sec-8">8. Requisitos não funcionais</h2>
+    <!-- INICIO: RNF_CATEGORIA (repetir por categoria aplicável: Performance, Escalabilidade, Segurança, Auditoria, Observabilidade, Disponibilidade, Compatibilidade, Resiliência) -->
+    <h3>{{RNF_CATEGORIA_NOME}}</h3>
+    <p>{{RNF_CATEGORIA_DESCRICAO}}</p>
+    <!-- FIM: RNF_CATEGORIA -->
+
+    <h2 id="sec-9">9. Regras de negócio</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Regra</th>
+                <th>Descrição</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- INICIO: RN_ITEM (repetir por RN-XXX) -->
+            <tr>
+                <td>{{RN_ID}}</td>
+                <td>{{RN_DESCRICAO}}</td>
+            </tr>
+            <!-- FIM: RN_ITEM -->
+        </tbody>
+    </table>
+
+    <h2 id="sec-10">10. Fluxo funcional</h2>
+    <ol>
+        <!-- INICIO: FLUXO_FUNCIONAL_PASSO (repetir por passo) -->
+        <li>{{PASSO_DESCRICAO}}</li>
+        <!-- FIM: FLUXO_FUNCIONAL_PASSO -->
+    </ol>
+
+    <h2 id="sec-11">11. Fluxo técnico</h2>
+    <div class="box">
+        <div class="box-section">Entrada</div>
+        <p>{{FLUXO_TECNICO_ENTRADA}}</p>
+        <div class="box-section">Processamento</div>
+        <p>{{FLUXO_TECNICO_PROCESSAMENTO}}</p>
+        <div class="box-section">Persistência</div>
+        <p>{{FLUXO_TECNICO_PERSISTENCIA}}</p>
+        <div class="box-section">Integrações</div>
+        <p>{{FLUXO_TECNICO_INTEGRACOES}}</p>
+        <div class="box-section">Saída</div>
+        <p>{{FLUXO_TECNICO_SAIDA}}</p>
+    </div>
+
+    <h2 id="sec-12">12. Critérios de aceite</h2>
+    <!-- INICIO: CENARIO_ACEITE (repetir por cenário BDD) -->
+    <div class="box">
+        <div class="box-title">{{CENARIO_NOME}}</div>
+        <div class="box-section">Dado que</div>
+        <p>{{CENARIO_DADO}}</p>
+        <div class="box-section">Quando</div>
+        <p>{{CENARIO_QUANDO}}</p>
+        <div class="box-section">Então</div>
+        <p>{{CENARIO_ENTAO}}</p>
+    </div>
+    <!-- FIM: CENARIO_ACEITE -->
+
+    <h2 id="sec-13">13. Dependências</h2>
+    <ul>
+        <!-- INICIO: DEPENDENCIA_ITEM (repetir por dependência) -->
+        <li>{{DEPENDENCIA_DESCRICAO}}</li>
+        <!-- FIM: DEPENDENCIA_ITEM -->
+    </ul>
+
+    <h2 id="sec-14">14. Impactos técnicos</h2>
+    <!-- INICIO: IMPACTO_CATEGORIA (repetir por categoria aplicável: Frontend, Backend, APIs, Banco de dados, Infraestrutura, Segurança, Observabilidade) -->
+    <h3>{{IMPACTO_CATEGORIA_NOME}}</h3>
+    <p>{{IMPACTO_CATEGORIA_DESCRICAO}}</p>
+    <!-- FIM: IMPACTO_CATEGORIA -->
+
+    <h2 id="sec-15">15. Riscos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Risco</th>
+                <th>Probabilidade</th>
+                <th>Impacto</th>
+                <th>Mitigação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- INICIO: RISCO_ITEM (repetir por risco) -->
+            <tr>
+                <td>{{RISCO_DESCRICAO}}</td>
+                <td>{{RISCO_PROBABILIDADE}}</td>
+                <td>{{RISCO_IMPACTO}}</td>
+                <td>{{RISCO_MITIGACAO}}</td>
+            </tr>
+            <!-- FIM: RISCO_ITEM -->
+        </tbody>
+    </table>
+
+    <h2 id="sec-16">16. Métricas de sucesso</h2>
+    <ul>
+        <!-- INICIO: METRICA_ITEM (repetir por KPI/métrica) -->
+        <li>{{METRICA_DESCRICAO}}</li>
+        <!-- FIM: METRICA_ITEM -->
+    </ul>
+
+    <h2 id="sec-17">17. Estimativa inicial</h2>
+    <p><strong>Complexidade:</strong> {{COMPLEXIDADE}}</p>
+    <p><strong>Justificativa:</strong> {{JUSTIFICATIVA_COMPLEXIDADE}}</p>
+
+    <h2 id="sec-18">18. Story mapping</h2>
+    <!-- INICIO: EPICO_ITEM (repetir por épico) -->
+    <h3>{{EPICO_NOME}}</h3>
+    <!-- INICIO: FEATURE_ITEM (repetir por feature do épico) -->
+    <h4>{{FEATURE_NOME}}</h4>
+    <!-- INICIO: USER_STORY_ITEM (repetir por user story da feature) -->
+    <div class="box">
+        <div class="box-section">Como</div>
+        <p>{{STORY_COMO}}</p>
+        <div class="box-section">Quero</div>
+        <p>{{STORY_QUERO}}</p>
+        <div class="box-section">Para</div>
+        <p>{{STORY_PARA}}</p>
+        <div class="box-section">Critérios de aceite</div>
+        <p>{{STORY_CRITERIOS_ACEITE}}</p>
+        <div class="box-section">Story points sugeridos</div>
+        <p>{{STORY_POINTS}}</p>
+    </div>
+    <!-- FIM: USER_STORY_ITEM -->
+    <!-- FIM: FEATURE_ITEM -->
+    <!-- FIM: EPICO_ITEM -->
+
+    <h2 id="sec-19">19. Considerações de arquitetura</h2>
+    <p>{{CONSIDERACOES_ARQUITETURA}}</p>
+
+    <h2 id="sec-20">20. Insumos para arquitetura e diagramação</h2>
+    <h3>Componentes identificados</h3>
+    <ul>
+        <!-- INICIO: COMPONENTE_ITEM (repetir por sistema/serviço/API/banco/fila/serviço externo/usuário) -->
+        <li>{{COMPONENTE_DESCRICAO}}</li>
+        <!-- FIM: COMPONENTE_ITEM -->
+    </ul>
+
+    <h3>Integrações</h3>
+    <ul>
+        <!-- INICIO: INTEGRACAO_ITEM (repetir por integração, formato Origem -> Destino) -->
+        <li>{{INTEGRACAO_ORIGEM}} &rarr; {{INTEGRACAO_DESTINO}}</li>
+        <!-- FIM: INTEGRACAO_ITEM -->
+    </ul>
+
+    <h3>Fluxos relevantes</h3>
+    <ul>
+        <!-- INICIO: FLUXO_RELEVANTE_ITEM (repetir por fluxo: operacional, funcional, técnico, exceção) -->
+        <li>{{FLUXO_RELEVANTE_DESCRICAO}}</li>
+        <!-- FIM: FLUXO_RELEVANTE_ITEM -->
+    </ul>
+
+    <h3>Pontos de atenção arquitetural</h3>
+    <ul>
+        <!-- INICIO: PONTO_ATENCAO_ITEM (repetir por dependência crítica, gargalo, requisito de escalabilidade, segurança ou observabilidade) -->
+        <li>{{PONTO_ATENCAO_DESCRICAO}}</li>
+        <!-- FIM: PONTO_ATENCAO_ITEM -->
+    </ul>
+
+    <h2 id="sec-21">21. Dúvidas pendentes</h2>
+    <!-- INICIO: DUVIDA_ITEM (repetir por dúvida/premissa registrada no loop de perguntas) -->
+    <div class="box">
+        <div class="box-title">{{DUVIDA_TITULO}}</div>
+        <p>{{DUVIDA_DESCRICAO}}</p>
+        <p><strong>Impacto:</strong> {{DUVIDA_IMPACTO}}</p>
+        <p><span class="badge">{{DUVIDA_CLASSIFICACAO}}</span></p>
+    </div>
+    <!-- FIM: DUVIDA_ITEM -->
+
+    <h2 id="sec-22">22. Conclusão</h2>
+    <p>{{CONCLUSAO}}</p>
+
+    <div class="footer">
+        <p>{{PRODUTO}} / {{CLIENTE}} &mdash; PRD gerado em {{LAST_UPDATED}}</p>
+    </div>
+</div>
+
+</body>
+</html>
